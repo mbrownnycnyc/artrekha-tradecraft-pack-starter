@@ -1,0 +1,61 @@
+# Source catalogue for the ARTREKHA tradecraft production line.
+# pattern: scheduled | oneshot | feed
+# cadence: used by scheduled/feed (weekly, daily, on-arrival)
+# route:   which starter repos receive packs from this source
+# enabled: whether a scheduled/feed run should action it
+sources:
+  - id: dogesec-blog
+    name: DOGESEC blog
+    url: https://www.dogesec.com/blog/
+    pattern: scheduled
+    cadence: weekly
+    route: [artrekha, antex]
+    enabled: true
+    notes: CTI engineering; recent posts cover AOF/ARTEX detection and an IIS worm.
+
+  - id: detectioneng
+    name: Detection Engineering Weekly
+    url: https://www.detectionengineering.net/archive
+    pattern: scheduled
+    cadence: weekly
+    route: [artrekha, antex]
+    enabled: true
+    notes: Detection newsletter. Strategy/essay issues are parked; concrete issues produce packs.
+
+  - id: ollieatncsc
+    name: CTO at NCSC - Cyber Defence Analysis (Ollie Whitehouse)
+    url: https://ctoatncsc.substack.com/archive
+    profile_url: https://substack.com/@ollieatncsc
+    rss: https://ctoatncsc.substack.com/feed
+    pattern: scheduled
+    cadence: weekly
+    route: [antex, artrekha]
+    enabled: true
+    notes: >
+      Blue/purple weekly. Substack profile listing is client-side and was blocked on fetch; harvest
+      the /archive page, the RSS feed, or an operator-supplied post URL. Primary route is ANTEX.
+
+  - id: ms-nemesiis
+    name: Microsoft - critical ASP.NET/IIS vulnerabilities (NemesIIS)
+    url: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+    pattern: oneshot
+    route: [artrekha, antex]
+    enabled: true
+    notes: CVE-2026-142748 and CVE-2026-105519. ARTEX observed in the wild; self-propagating worm.
+
+  - id: threatlocker-nemesiis
+    name: ThreatLocker - NemesIIS CVE-2026-142748 identify exploitation
+    url: https://www.threatlocker.com/resources/blog/nemesiis-cve-2026-142748-how-to-identify-exploitation.html
+    pattern: oneshot
+    route: [artrekha, antex]
+    enabled: true
+    notes: Detection detail for the same CVE (w3wp.exe -> vbc.exe compile chain, staging, persistence).
+
+  - id: stix-sample
+    name: STIX 2.1 sample bundle (feed example)
+    url: file://samples/stix-bundle.example.json
+    pattern: feed
+    cadence: on-arrival
+    route: [artrekha, antex]
+    enabled: true
+    notes: Fictitious bundle for the feed worked example; replace with a TAXII 2.1 collection in use.

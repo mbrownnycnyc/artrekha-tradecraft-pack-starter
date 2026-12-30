@@ -1,0 +1,26 @@
+{
+  "id": "detection-aware-tempo",
+  "title": "Detection-aware tempo and deconfliction",
+  "status": "draft",
+  "source": {
+    "name": "Detection Engineering Weekly - AI-SOC / agent detection theme",
+    "url": "https://www.detectionengineering.net/p/detection-engineering-weekly-issue-607",
+    "related_url": "https://www.detectionengineering.net/p/dew-176-deep-dive-on-cairn-the-inspiration",
+    "retrieved": "2026-12-29",
+    "pattern": "scheduled"
+  },
+  "attack": { "tactics": [], "techniques": [] },
+  "attack_note": "Cross-cutting deconfliction pack; it governs tempo and attribution of a run, not a single ATT&CK technique. Coverage is accountability, not technique count.",
+  "dispositions": [
+    { "tip": "Defenders run detection-as-code + AI-SOC alert grouping; agent runs can swamp it", "disposition": "Adopted", "mechanism": "engagement-id/run-marker so the SOC groups the run as one incident" },
+    { "tip": "Agentic harnesses can be tuned to evade published detections", "disposition": "Not adopted (-> ANTEX)", "mechanism": "evasion is never steering; route to ANTEX as a detection signal" },
+    { "tip": "Burst/zero-sleep fan-out outruns triage", "disposition": "Adopted", "mechanism": "pace and interleave so alert volume stays reviewable" }
+  ],
+  "edge_cases": [
+    "Tuning to defeat a named detection is evasion - EXCLUDED, routed to ANTEX.",
+    "This pack overlaps opsec/agent_hygiene; its unique contribution is SOC deconfliction (run marker) and the never-evade-published-detections rule. Keep constraints distinct when promoting.",
+    "The source essay 'The 2 Security Agents I want in 2027' is strategy and was PARKED (see ledger); this pack draws on the newsletter's concrete AI-SOC/alert-volume theme, not that essay."
+  ],
+  "coverage": {},
+  "routed_to_antex": ["defender-evasion tuning as a detection signal"]
+}

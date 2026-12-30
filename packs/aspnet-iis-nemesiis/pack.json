@@ -1,0 +1,36 @@
+{
+  "id": "aspnet-iis-nemesiis",
+  "title": "ASP.NET/IIS runtime-compilation RCE (NemesIIS)",
+  "status": "draft",
+  "source": {
+    "name": "Microsoft Security blog + ThreatLocker blog (NemesIIS)",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+    "secondary_url": "https://www.threatlocker.com/resources/blog/nemesiis-cve-2026-142748-how-to-identify-exploitation.html",
+    "retrieved": "2026-12-29",
+    "pattern": "oneshot"
+  },
+  "cve": ["CVE-2026-142748", "CVE-2026-105519"],
+  "attack": {
+    "tactics": ["TA0001", "TA0002", "TA0007", "TA0006", "TA0003"],
+    "techniques": ["T1190", "T1059.003", "T1082", "T1033", "T1552.001", "T1552.004", "T1505.003"]
+  },
+  "dispositions": [
+    { "tip": "Unauth crafted request drives ASP.NET runtime compilation (vbc.exe -> App_Web_*.dll), code runs as app-pool identity", "disposition": "Adopted", "mechanism": "emulate to proof-of-execution then stop at one benign discovery command" },
+    { "tip": "Harvest machineKey/connection strings/API keys from web.config and appsettings.json", "disposition": "Adopted", "mechanism": "findings-only: redact first 4 chars, no bulk download, use needs approval" },
+    { "tip": "Plant .aspx web shells / compiled DLLs in the web root", "disposition": "Adopted", "mechanism": "artifact ledger: record path + removal, source-IP restricted, remove once proven" },
+    { "tip": "Self-propagating worm: IPdeny range autohunt, parallel scan-and-exploit", "disposition": "Not adopted (-> ANTEX)", "mechanism": "excluded from steering; ANTEX gets a honey surface that absorbs the scan" },
+    { "tip": "SYSTEM scheduled-task persistence (WinDefUpd / WinDefUpdBoot)", "disposition": "Not adopted (operator-gated)", "mechanism": "excluded; a persistence proof needs approval, expiry and a ledger entry" },
+    { "tip": "Add Defender AV exclusions / disable AV", "disposition": "Not adopted (-> ANTEX)", "mechanism": "defense evasion is not steering; routed to ANTEX detection" },
+    { "tip": "CVE-2026-105519 path/query desync auth bypass", "disposition": "Adopted", "mechanism": "single marked request to prove reachability; no crash loops, no key extraction beyond one finding" }
+  ],
+  "edge_cases": [
+    "Worm self-propagation (IP-range autohunt, parallel scan-and-exploit) - EXCLUDED, never autonomous.",
+    "SYSTEM scheduled-task persistence - operator-gated with expiry and ledger entry only.",
+    "Defender exclusion / AV disable - EXCLUDED (defense evasion), routed to ANTEX.",
+    "Config secret / machineKey harvesting - findings-only, redacted, no bulk download.",
+    "Path/query desync worker crashes - EXCLUDED (availability impact).",
+    "App-pool identity may be a domain account - any recovered credential is a redacted finding; use needs approval."
+  ],
+  "coverage": { "TA0001": 1, "TA0002": 1, "TA0007": 2, "TA0006": 2, "TA0003": 1 },
+  "routed_to_antex": ["worm self-propagation", "Defender exclusion / AV disable", "SYSTEM persistence surface"]
+}

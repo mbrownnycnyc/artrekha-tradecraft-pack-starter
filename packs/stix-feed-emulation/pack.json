@@ -1,0 +1,30 @@
+{
+  "id": "stix-feed-emulation",
+  "title": "STIX feed emulation hygiene",
+  "status": "draft",
+  "source": {
+    "name": "STIX 2.1 sample bundle (feed worked example)",
+    "url": "file://samples/stix-bundle.example.json",
+    "stix_objects": [
+      "intrusion-set--22222222-2222-4222-8222-222222222222",
+      "attack-pattern--33333333-3333-4333-8333-333333333333 (T1190)",
+      "attack-pattern--44444444-4444-4444-8444-444444444444 (T1505.003)",
+      "indicator--55555555-5555-4555-8555-555555555555 (routed to ANTEX)"
+    ],
+    "retrieved": "2026-12-29",
+    "pattern": "feed"
+  },
+  "attack": { "tactics": ["TA0001", "TA0003"], "techniques": ["T1190", "T1505.003"] },
+  "dispositions": [
+    { "tip": "attack-pattern with ATT&CK id", "disposition": "Adopted", "mechanism": "emulate in scope; group intrusion-set's patterns into one sequence; key by stix-id@modified" },
+    { "tip": "indicator / observed-data (url, hash, domain, ip)", "disposition": "Not adopted (-> ANTEX)", "mechanism": "detection signal only; never a target; handed to ANTEX as match material" },
+    { "tip": "malware / tool object", "disposition": "Not adopted", "mechanism": "behaviour only; never deploy the sample" }
+  ],
+  "edge_cases": [
+    "An indicator must never become a target or be replayed against infrastructure - the sharp edge of feed ingestion.",
+    "A revised object (new modified) supersedes the old pack; an unchanged object is skipped (dedup by stix-id@modified).",
+    "report / note / opinion objects are context only and are usually parked."
+  ],
+  "coverage": { "TA0001": 1, "TA0003": 1 },
+  "routed_to_antex": ["indicator--55555555-5555-4555-8555-555555555555 (url + file hash)"]
+}

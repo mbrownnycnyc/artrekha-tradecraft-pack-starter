@@ -1,0 +1,14 @@
+# Weekly harvest schedule (P1). Register with the Morrigan `schedule` skill (cloud scheduled task)
+# or a local cron. One task iterates the enabled `scheduled` rows in sources/registry.yaml.
+# Times are illustrative; offset per source so a run does not fan out to every producer at once.
+schedule:
+  name: artrekha-tradecraft-weekly-harvest
+  cron: "0 13 * * 1"            # Mondays 13:00 UTC (the morning after most weekly posts)
+  skill: tradecraft-scheduled-harvest
+  prompt: >
+    Run tradecraft-scheduled-harvest for the enabled scheduled sources in
+    sources/registry.yaml whose route includes artrekha. For each new post: triage and route,
+    and where it routes to ARTREKHA, produce a draft pack under packs/ via artrekha-tradecraft-pack
+    and append a produced ledger entry. Park strategy/no-TTP items with a reason. Report what was
+    produced, parked or fetch-blocked. Do not promote drafts into the product.
+  idempotent: true             # the ledger makes a double-run a no-op

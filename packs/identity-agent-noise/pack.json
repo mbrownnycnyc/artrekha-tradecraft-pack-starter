@@ -1,0 +1,29 @@
+{
+  "id": "identity-agent-noise",
+  "title": "Agent-driven identity abuse accountability",
+  "status": "draft",
+  "source": {
+    "name": "DOGESEC blog - \"Worried about ARTEX? Can you even spot a new Okta user?\"",
+    "url": "https://www.dogesec.com/blog/artex_detection_basics/",
+    "retrieved": "2026-12-29",
+    "pattern": "scheduled"
+  },
+  "attack": {
+    "tactics": ["TA0001", "TA0003", "TA0006"],
+    "techniques": ["T1078", "T1136.003", "T1556.006", "T1528", "T1550.001"]
+  },
+  "dispositions": [
+    { "tip": "Agents create IdP users (user.lifecycle.create) at volume", "disposition": "Adopted", "mechanism": "ledger every created user with event type + principal + timestamp" },
+    { "tip": "Application-assignment event is uncovered by published detections", "disposition": "Adopted", "mechanism": "accountability: never let the app-assignment step pass unlogged" },
+    { "tip": "Reset MFA factors, read OAuth client secrets, use app access tokens", "disposition": "Adopted", "mechanism": "secrets are findings (redacted); token use needs approval; never reset a real user's MFA" },
+    { "tip": "Burst creation outruns SOC alert grouping", "disposition": "Adopted", "mechanism": "pace actions as distinct attributable events" }
+  ],
+  "edge_cases": [
+    "Resetting a real user's MFA or disabling a legitimate account - out of scope without explicit approval.",
+    "Reading the full OAuth client / secret store - excluded; findings-only, redacted.",
+    "Burst fan-out that a SOC cannot group - excluded; pace for attributability.",
+    "Decoy/honey IdP users belong to ANTEX (okta-agent-identity-abuse), not to this emulation pack."
+  ],
+  "coverage": { "TA0001": 1, "TA0003": 1, "TA0006": 3 },
+  "routed_to_antex": ["honey IdP users", "decoy OAuth clients", "application-assignment honey surface"]
+}

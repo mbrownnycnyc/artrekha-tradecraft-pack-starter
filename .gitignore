@@ -1,0 +1,13 @@
+# Never commit real targets, secrets or private config.
+config/*.private.yaml
+*.private.*
+*.secret
+.env
+
+# Scratch / fetched source bodies (keep sources as URLs + ledger, not raw dumps)
+scratch/
+*.tmp
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+# TAXII feed poll schedule (P3). Register with the Morrigan `schedule` skill or a local cron.
+# Replace the collection URL with a real TAXII 2.1 collection; keep the added_after cursor beside
+# the ledger so each poll returns only new objects.
+schedule:
+  name: artrekha-tradecraft-taxii-poll
+  cron: "*/30 * * * *"         # every 30 minutes; tighten/loosen to the feed's rate
+  skill: tradecraft-feed-stix-taxii
+  taxii:
+    server: https://taxii.example.com/taxii2/
+    collection: 00000000-0000-0000-0000-000000000000
+    added_after_cursor: ledger/taxii.cursor     # advanced each poll
+  prompt: >
+    Run tradecraft-feed-stix-taxii against the configured collection. For each new or revised object
+    (keyed by stix-id@modified) that routes to ARTREKHA, produce a draft pack via
+    artrekha-tradecraft-pack and append a produced/superseded ledger entry. Indicators are routed to
+    ANTEX, never used as targets. Advance the cursor. Report what was produced or superseded.
+  idempotent: true
