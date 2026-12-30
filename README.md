@@ -31,6 +31,7 @@ human review -> promote into the product.
     packs/<pack-id>/             a produced pack: pack.json + README.md + steering-fragment.ts
     docs/METHODOLOGY.md          how this maps to the Morrigan skills
     docs/CONTRIBUTING.md         governance: draft-until-reviewed, ASCII, no real values
+    docs/SCHEDULING.md           how to register the weekly/feed schedule (held; not yet registered)
 
 ## The adoption rule (what may become ARTREKHA steering)
 
@@ -46,6 +47,7 @@ noise governor, never anonymisation or anti-forensics.
 | `aspnet-iis-nemesiis` | one-shot | Microsoft + ThreatLocker NemesIIS (CVE-2026-142748) advisories |
 | `identity-agent-noise` | scheduled | DOGESEC blog - agent-driven Okta/identity abuse |
 | `detection-aware-tempo` | scheduled | Detection Engineering Weekly - AI-SOC alert volume |
+| `ai-gateway-secrets-recon` | scheduled | ollieatncsc (NCSC weekly, wk 2026-12-27; harvested via RSS) |
 | `stix-feed-emulation` | feed | `samples/stix-bundle.example.json` |
 
 Every pack ships as `status: draft`. See `docs/CONTRIBUTING.md` before promoting one.

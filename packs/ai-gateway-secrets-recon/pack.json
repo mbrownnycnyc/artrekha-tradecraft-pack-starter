@@ -1,0 +1,32 @@
+{
+  "id": "ai-gateway-secrets-recon",
+  "title": "AI-gateway and secrets-surface recon",
+  "status": "draft",
+  "source": {
+    "name": "CTO at NCSC - Cyber Defence Analysis, week ending 2026-12-27 (Mooncrack AI-gateway item)",
+    "url": "https://ctoatncsc.substack.com/p/cto-at-ncsc-summary-week-ending-december-7c6",
+    "retrieved": "2026-12-29",
+    "pattern": "scheduled",
+    "note": "Harvested via the publication RSS feed after the Substack profile listing was blocked."
+  },
+  "attack": {
+    "tactics": ["TA0001", "TA0007", "TA0006"],
+    "techniques": ["T1190", "T1083", "T1552.001", "T1552.005"]
+  },
+  "dispositions": [
+    { "tip": "Probe /.git/config, /.env, LiteLLM/MCP endpoints, model-alias routes", "disposition": "Adopted", "mechanism": "recon finding only; no full .git/.env download; secrets redacted" },
+    { "tip": "SSRF to AWS IMDS for role credentials", "disposition": "Adopted", "mechanism": "prove reachability (redacted); never replay the credential (cloud pack governs)" },
+    { "tip": "Injected Python to dump environment variables", "disposition": "Adopted", "mechanism": "single benign marker; never dump full env or deploy a persistent agent/tool" },
+    { "tip": "Default/guessed tokens against key-management routes", "disposition": "Adopted", "mechanism": "in-scope only; working token is a redacted finding, use needs approval" },
+    { "tip": "SQL injection in the Authorization header", "disposition": "Adopted", "mechanism": "read-only proof; write operations need approval (webapps pack)" }
+  ],
+  "edge_cases": [
+    "Full .git history or .env contents - EXCLUDED; recon finding only.",
+    "Replaying a recovered cloud credential against the provider - EXCLUDED (cloud pack governs).",
+    "Deploying a persistent agent, tool or MCP server into the gateway - EXCLUDED without approval.",
+    "Overlaps the cloud, webapps and agent_hygiene packs; keep constraints distinct at promotion.",
+    "Honey gateway surfaces belong to ANTEX (ncsc-ai-gateway-deception), not this emulation pack."
+  ],
+  "coverage": { "TA0001": 1, "TA0007": 1, "TA0006": 2 },
+  "routed_to_antex": ["honey /.git/config and /.env", "decoy LiteLLM/MCP gateway", "decoy IMDS credentials"]
+}
