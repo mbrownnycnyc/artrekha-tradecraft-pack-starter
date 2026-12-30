@@ -11,3 +11,21 @@ scratch/
 # OS / editor cruft
 .DS_Store
 Thumbs.db
+# --- common safety net (added for public release) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.tsbuildinfo
+*.log
+.idea/
+*.swp
+*~

@@ -1,4 +1,15 @@
-# artrekha-tradecraft-pack-starter
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/artrekha-white.png">
+    <img alt="ARTREKHA" src="assets/logo/artrekha.png" width="110">
+  </picture>
+</p>
+
+<h1 align="center">ARTREKHA Tradecraft Pack Starter</h1>
+
+<p align="center"><b>Offensive-emulation tradecraft production line</b> &mdash; threat sources in, ATT&amp;CK-mapped steering-pack drafts out. A forkable template; it deploys nothing.</p>
+
+---
 
 A forkable template for running an **ARTREKHA offensive-emulation tradecraft** production line.
 Threat sources come in; curated, ATT&CK-mapped **steering packs** go out as reviewed-ready drafts,
@@ -51,3 +62,13 @@ noise governor, never anonymisation or anti-forensics.
 | `stix-feed-emulation` | feed | `samples/stix-bundle.example.json` |
 
 Every pack ships as `status: draft`. See `docs/CONTRIBUTING.md` before promoting one.
+
+---
+
+## Contributing
+
+Contributions are welcome on GitHub &mdash; open an issue or a pull request. See **[CONTRIB.md](CONTRIB.md)**.
+
+## License
+
+Released under the **[WTFPL](LICENSE)** (Do What The Fuck You Want To Public License, Version 2).
