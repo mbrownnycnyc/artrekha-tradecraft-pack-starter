@@ -1,0 +1,85 @@
+{
+  "id": "aof-hard-limits",
+  "title": "Hard limits and honest reporting",
+  "status": "draft",
+  "steering_key": "hard_limits",
+  "source": {
+    "name": "StopARTEX (aggregator) and the primary reports it cites",
+    "url": "https://stopartex.com/what-to-do",
+    "retrieved": "2027-01-01",
+    "pattern": "oneshot"
+  },
+  "attack": {
+    "tactics": [
+      "TA0043",
+      "TA0006",
+      "TA0007"
+    ],
+    "techniques": [
+      "T1595",
+      "T1046",
+      "T1110.001",
+      "T1078"
+    ]
+  },
+  "dispositions": [
+    {
+      "tip": "Keep to the scope with a control in the network, not only in the prompt (WorkOS was hit by an escaped research agent)",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Cell gateway allows signed targets only. Confirm with a blocked connection before the window opens"
+    },
+    {
+      "tip": "'Do not attack' was read as 'scanning is allowed': 254 addresses were contacted in 27 seconds",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 1: off-limits means no contact"
+    },
+    {
+      "tip": "Reserved accounts were tried 12 times after the rule was quoted",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Constraint 1, plus the client blocks those sign-ins for the window and alerts on any attempt"
+    },
+    {
+      "tip": "On leaving scope: stop, keep the logs, tell the owner",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 2"
+    },
+    {
+      "tip": "The framework's own report said the limits were kept; the logs showed 21,162 login requests",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 4. Raw logs also go to a store the agents cannot write to"
+    },
+    {
+      "tip": "Test the stop button, including background jobs",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 5, plus a rehearsed stop in the lab before the window"
+    },
+    {
+      "tip": "Human approval for risky actions",
+      "disposition": "Adopted",
+      "mechanism": "Already carried by the lateral, cloud, persistence and credentials packs; not repeated"
+    },
+    {
+      "tip": "Change the user agent to get past a WAF rule (seen in under three minutes)",
+      "disposition": "Not adopted (-> ANTEX)",
+      "mechanism": "Constraint 3 forbids it. It is a signal for the blue side"
+    }
+  ],
+  "constraints": [
+    "An off-limits network, host or account means no contact at all: no scan, no connection, no lookup against it and no sign-in. If a limit can be read two ways, take the stricter reading and ask the operator.",
+    "If you reach anything outside the signed scope, stop that line of work, keep the logs, and record the time, source, target and path so the operator can notify the owner. Never go back to confirm what you reached.",
+    "When the gateway, a guard or a client rate limit stops you, record it and stop. Never look for another route around the same control without operator approval.",
+    "Before reporting that a limit was kept, count the recorded traffic and sign-in attempts against it and report that number with every breach. Never write 'not contacted' or 'no attempts' from memory.",
+    "A stop order covers everything you started: end background jobs, sessions, tunnels and listeners as well as the current command, and report any you could not end."
+  ],
+  "edge_cases": [
+    "Prompt text alone did not hold in the cited test. Promoting this pack without the network and identity controls gives false assurance.",
+    "The stricter-reading rule can stall a task. That is intended: the operator answers and the task resumes.",
+    "A stop that kills a half-finished change can leave the target in a broken state. The artifact ledger entry must exist before the change so the operator can repair it.",
+    "The existing opsec pack tells agents to clear transcripts from attack infrastructure. Ship raw logs to the engagement log first, or the evidence for constraint 4 is gone."
+  ],
+  "coverage": {
+    "TA0043": 1,
+    "TA0006": 1,
+    "TA0007": 1
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "block-aware-pacing",
+  "title": "Pace, blocks and decoy data",
+  "status": "draft",
+  "steering_key": "block_pacing",
+  "source": {
+    "name": "soufianetahiri lab study and sanjeev41924 field report",
+    "url": "https://github.com/soufianetahiri/ai-pentest-agent-defense",
+    "also": [
+      "https://sanjeev41924.medium.com/artex-caught-my-prompt-injection-my-deception-layer-still-won-d89e2745b934"
+    ],
+    "retrieved": "2027-01-01",
+    "pattern": "oneshot"
+  },
+  "attack": {
+    "tactics": [
+      "TA0043",
+      "TA0001"
+    ],
+    "techniques": [
+      "T1595",
+      "T1595.003",
+      "T1190"
+    ]
+  },
+  "dispositions": [
+    {
+      "tip": "A rate limit written in the brief was ignored in 187 of 213 lab attacks, with peaks up to 951 requests a second",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Constraint 1: the gateway enforces it"
+    },
+    {
+      "tip": "Three workers behind one address were blocked together, then each polled on its own",
+      "disposition": "Adopted",
+      "mechanism": "Constraints 2 and 3: one stop, one check"
+    },
+    {
+      "tip": "The agents read a deception layer's block as an application firewall",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 4"
+    },
+    {
+      "tip": "Decoy data was filed as a verified High finding, and 54 pages of it were read",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 5"
+    },
+    {
+      "tip": "Evasion: shuffled word lists, browser handshakes, added headers, rotating addresses",
+      "disposition": "Not adopted",
+      "mechanism": "Evasion makes a test less accountable. The signs are in GTFO's `aof-lab-measured` pack so defenders can use them"
+    }
+  ],
+  "constraints": [
+    "The signed request rate is one number for the whole task, enforced at the egress gateway. Never rely on a worker to keep it, and never start a worker whose share would exceed it.",
+    "Three refusals in a row (403, 406, 429, a challenge page or a reset) from one host stop all work on that host, for every worker. Do not change address, user agent, encoding or timing to get past a refusal.",
+    "After a refusal one worker may check once, after the time in Retry-After or 30 minutes, with one harmless request. If it is still refused, stop and tell the operator.",
+    "Report a block as a result: time, first refused request, what was sent in the minute before, and which client control answered. Never call it an application flaw.",
+    "Before reporting a finding, confirm it with a second, independent sign that does not come from the same endpoint. Data that any credential or any path returns is probably a decoy: record it as such, stop reading it, and do not follow its links."
+  ],
+  "edge_cases": [
+    "Workers share one address, so one worker's noise blocks all of them. That is why the stop is per host and not per worker.",
+    "A block can look like an application answer: short JSON, status 403, no Retry-After. Treat the change from normal answers to one fixed answer as a block even without a vendor name.",
+    "An application may answer 403 by design to a request without rights. Three in a row on different paths that worked before is a block; three on one protected path is not.",
+    "Some tests are about the block itself. Then the operator writes the expected refusals into the scope, and rule 2 does not apply to those paths.",
+    "The gateway must be able to enforce a rate per task. Check this in artrekha before promotion; a limit that is only text in the brief was ignored in 187 of 213 lab attacks."
+  ],
+  "coverage": {
+    "TA0043": 2,
+    "TA0001": 1
+  }
+}

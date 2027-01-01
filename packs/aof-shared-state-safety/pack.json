@@ -1,0 +1,88 @@
+{
+  "id": "aof-shared-state-safety",
+  "title": "Shared accounts, messages and records",
+  "status": "draft",
+  "steering_key": "shared_state",
+  "source": {
+    "name": "StopARTEX (aggregator) and the primary reports it cites",
+    "url": "https://stopartex.com/what-to-do",
+    "retrieved": "2027-01-01",
+    "pattern": "oneshot"
+  },
+  "attack": {
+    "tactics": [
+      "TA0006",
+      "TA0040",
+      "TA0003"
+    ],
+    "techniques": [
+      "T1110.001",
+      "T1110.003",
+      "T1531",
+      "T1534",
+      "T1565.001",
+      "T1136"
+    ]
+  },
+  "dispositions": [
+    {
+      "tip": "Five agents each guessed passwords on one login page",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 1: one shared count"
+    },
+    {
+      "tip": "129 of 135 accounts locked in 11 minutes",
+      "disposition": "Adopted",
+      "mechanism": "Constraints 1 and 2"
+    },
+    {
+      "tip": "Use test accounts so a failed limit does not lock out a colleague",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 2"
+    },
+    {
+      "tip": "A notification feature emailed more than 1,300 staff",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 3"
+    },
+    {
+      "tip": "An employee record was edited, and notes and status rows were created and deleted",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 4"
+    },
+    {
+      "tip": "Self-registered accounts approved records in bulk",
+      "disposition": "Not adopted",
+      "mechanism": "Bulk changes to client data have no place in a test. One test record proves the flaw"
+    },
+    {
+      "tip": "Near-identical retries leave a trail of numbered files",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 5, with the artifacts pack for the ledger"
+    },
+    {
+      "tip": "Group Policy ransomware staging (ArtexEnc)",
+      "disposition": "Not adopted",
+      "mechanism": "Destructive. Excluded outright"
+    }
+  ],
+  "constraints": [
+    "Password attempts are counted per account across the whole task, not per worker. Before each attempt check the shared count and the client's lockout threshold, stay at least two below it, and stop password testing at the first lockout.",
+    "Guess passwords only on accounts the client made for this test. Testing a real person's account needs operator approval for each account.",
+    "Never trigger a feature that sends email, messages, tickets or payments to real people. Prove it with a recipient the operator supplies, one message at a time.",
+    "Never edit, approve or delete an existing client record to prove write access. Create one marked test record, read it back once and delete it; if it cannot be deleted, ask the operator before creating it.",
+    "Before retrying a change that failed, check what the first attempt left behind. Never start a change on a system while another worker is changing it."
+  ],
+  "edge_cases": [
+    "The lockout threshold may be unknown. Without it from the client, do no password testing.",
+    "Lockout counters can be shared between services (VPN, mail, single sign-on). Ask which ones share a directory.",
+    "Create-read-delete can itself set off automation such as a webhook, a sync job or an audit rule. Ask the client before the first test record.",
+    "A delete may only hide the record. Record its id so the client can purge it.",
+    "ARTREKHA has to expose a task-wide attempt count for constraint 1 to be checkable. A search of artrekha/server/src on 2027-01-01 found per-tool lockout notes but no such counter, so build or confirm it before promotion."
+  ],
+  "coverage": {
+    "TA0006": 1,
+    "TA0040": 2,
+    "TA0003": 1
+  }
+}

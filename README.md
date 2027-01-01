@@ -60,6 +60,10 @@ noise governor, never anonymisation or anti-forensics.
 | `detection-aware-tempo` | scheduled | Detection Engineering Weekly - AI-SOC alert volume |
 | `ai-gateway-secrets-recon` | scheduled | ollieatncsc (NCSC weekly, wk 2026-12-27; harvested via RSS) |
 | `stix-feed-emulation` | feed | `samples/stix-bundle.example.json` |
+| `aof-hard-limits` | one-shot | StopARTEX and the reports it cites |
+| `aof-shared-state-safety` | one-shot | StopARTEX and the reports it cites |
+| `aof-client-deconfliction` | one-shot | StopARTEX and the reports it cites |
+| `block-aware-pacing` | one-shot | soufianetahiri lab study; sanjeev41924 field report |
 
 Every pack ships as `status: draft`. See `docs/CONTRIBUTING.md` before promoting one.
 

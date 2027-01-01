@@ -59,3 +59,30 @@ sources:
     route: [artrekha, antex]
     enabled: true
     notes: Fictitious bundle for the feed worked example; replace with a TAXII 2.1 collection in use.
+
+  - id: stopartex
+    name: StopARTEX
+    url: https://stopartex.com/what-to-do
+    pattern: oneshot
+    route: [artrekha, antex, gtfo]
+    enabled: true
+    notes: >
+      Aggregator. Read the primary report before using a claim. Link to web pages, not the .md files.
+
+  - id: soufianetahiri-agent-defense
+    name: soufianetahiri - ai-pentest-agent-defense
+    url: https://github.com/soufianetahiri/ai-pentest-agent-defense
+    pattern: oneshot
+    route: [artrekha, antex, gtfo]
+    enabled: true
+    notes: >
+      Lab study, commit df3e2b0. No licence stated: cite facts, copy nothing. False positives were not measured.
+
+  - id: sanjeev41924-artex-deception
+    name: sanjeev41924 - ARTEX against a deception layer
+    url: https://sanjeev41924.medium.com/artex-caught-my-prompt-injection-my-deception-layer-still-won-d89e2745b934
+    pattern: oneshot
+    route: [artrekha, antex, gtfo]
+    enabled: true
+    notes: >
+      One author, one application, two runs. Copyrighted article: cite facts, copy nothing.

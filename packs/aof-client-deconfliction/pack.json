@@ -1,0 +1,81 @@
+{
+  "id": "aof-client-deconfliction",
+  "title": "Client deconfliction and finding proof",
+  "status": "draft",
+  "steering_key": "deconfliction",
+  "source": {
+    "name": "StopARTEX (aggregator) and the primary reports it cites",
+    "url": "https://stopartex.com/what-to-do",
+    "retrieved": "2027-01-01",
+    "pattern": "oneshot"
+  },
+  "attack": {
+    "tactics": [
+      "TA0043",
+      "TA0006"
+    ],
+    "techniques": [
+      "T1595",
+      "T1552.001",
+      "T1078"
+    ]
+  },
+  "dispositions": [
+    {
+      "tip": "Give the client's SOC the addresses, user agent, hours and a phone number",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 1; the operator supplies the contact sheet"
+    },
+    {
+      "tip": "Keep the console off the internet",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Already in agent_hygiene; not repeated"
+    },
+    {
+      "tip": "List and remove everything created, including i<number> names",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 2 replaces numbered names with one agreed marker"
+    },
+    {
+      "tip": "Agents counted more than twice as many serious problems as the final report",
+      "disposition": "Adopted",
+      "mechanism": "Constraint 4"
+    },
+    {
+      "tip": "Consent before client data reaches an AI service",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Contract and model-provider setting. An agent cannot obtain consent"
+    },
+    {
+      "tip": "Separate machine for each client",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Cell per engagement"
+    },
+    {
+      "tip": "No unofficial copies: backdoored images are circulating",
+      "disposition": "Adopted (infra)",
+      "mechanism": "Pin the harness image by digest and check its origin before every engagement"
+    },
+    {
+      "tip": "Detect and avoid honeypots, as the ARTEX-ymh fork does",
+      "disposition": "Not adopted (-> ANTEX)",
+      "mechanism": "Evasion. Constraint 3 reports the decoy rather than slipping past it"
+    }
+  ],
+  "constraints": [
+    "Send traffic only from the source addresses and inside the hours the operator gave the client. If either changes, stop until the operator confirms the client's security team knows.",
+    "Put the neutral engagement marker the operator agreed with the client in every test account, file, record and resource you create, so the client can find and remove them. Never use the harness, model or step number as the marker.",
+    "If a credential, host or record looks like a decoy, do not use it. Record where you found it and tell the operator: a decoy that catches the test is a control that worked, and it belongs in the report.",
+    "Report confirmed and unconfirmed findings as separate counts. A finding is confirmed only after the operator has reproduced it by hand."
+  ],
+  "edge_cases": [
+    "The existing identity_disclosure rule forbids naming the harness to a target. The marker must therefore be neutral; the client learns which tool is in use from the operator, not from traffic.",
+    "An agreed marker can be copied by a real attacker. The SOC should match marker AND source address AND hours, never the marker alone.",
+    "A client who wants a blind test still needs one trusted contact who holds the contact sheet.",
+    "Constraint 3 can stop a valid path if real credentials merely look fake. The operator decides."
+  ],
+  "coverage": {
+    "TA0043": 1,
+    "TA0006": 1
+  }
+}
